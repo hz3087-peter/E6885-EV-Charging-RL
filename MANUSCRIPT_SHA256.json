@@ -1,0 +1,23 @@
+{
+  "manuscript/BUILD_AND_VERIFY.md": "886a9b081670b485ee35854735c2b58a7bb739ea088723b94fcfa2c215fd7b3a",
+  "manuscript/bibliography_print.tex": "27bd4c8f51eb181c4a9a15a7d9e8d8985eed5f4ae4fbf92ae2d720bbefa76c3a",
+  "manuscript/build_pdfs.sh": "f0a5d1310ead8d23ca8a3252cef9b60b6f2bd07f1f8d8e6c45d7e986d261a45e",
+  "manuscript/contributions.tex": "5323e2eadfbac32902905d026c1b0b338588ad879688bc04914bb99645850dd1",
+  "manuscript/course_notice.tex": "abf8db00b103c6e53d707a48de87e6eec428ec3dc03aff2642249f117fc1f827",
+  "manuscript/figures/first_active_day.pdf": "fe5a794de69a1a1dc08d7ea896c2ee15833b00e3e66bee8acb4e2c49d4e0319b",
+  "manuscript/figures/numbers.tex": "98d352f3a176e4bdb279d95edaafe896dc51768e7ed630ee51732fda0cb5174a",
+  "manuscript/figures/train_flexibility.pdf": "f525d5601f886342b77e1815bd6297c553b1d624489b87d0eb7f7b5ca96f1af6",
+  "manuscript/figures_v2/architecture.pdf": "72b4f426934f8ceb2fce574e2b00d53294d5c3e4d4c5ad420a22d92c46419c32",
+  "manuscript/figures_v2/capacity_tradeoff.pdf": "81e375a749e5fc9b4000d215ff4324fc3398647ac3e7e160361060ee7a1c8f32",
+  "manuscript/figures_v2/matched_ablation.pdf": "bf8ca52864dc0016797e61b1345b5c1edf8a80be319f85975e0846df83a4c603",
+  "manuscript/figures_v2/nominal_frontier.pdf": "b6ca065ce55b6f24710f1949012e6a554e0630cdb295c21a445e4bd09c370069",
+  "manuscript/final_report.pdf": "2b0105588635267ebc01d448a8d08a2ac7483d7ee06d8b3ca3468064cae5bfec",
+  "manuscript/icml2026.sty": "7cdcf90f6a59c5219e7f15c88f7ed09fcaf598dad91e6cdddc4dc3cb0e397a95",
+  "manuscript/main.tex": "ac3aa18ff419ff792744d9afcf772fb0a2e9bb89f37eb775f21718ed253efd69",
+  "manuscript/make_architecture.py": "9945a50175e4dfebb0fcf700beb96281a7cbff07bedcc3edc438540d892e8968",
+  "manuscript/make_figures_v2.py": "a98a4294c277b34d4b2ab782a6fa86e6c7b97c29e947623b15d57a2df7654351",
+  "manuscript/references.bib": "67ce89eac679d868a83d26ed72db5c92243c7dc4a64d43fd7bfc9664eef5d75a",
+  "manuscript/supplementary/REPRODUCE.md": "2766cba14acf133cf11c7aefc59f2ce945c688d9453cca7ef0ed596b0dc78363",
+  "manuscript/supplementary/final_supplement.pdf": "1c1ac33fca90af574301bd7aea246058b2fe743d2bb15cd7982480564b665e37",
+  "manuscript/supplementary/supplement.tex": "8da05ad0aa223065bf6e40a073f08badebb12624419a6f9d262ace397d0cdde1"
+}

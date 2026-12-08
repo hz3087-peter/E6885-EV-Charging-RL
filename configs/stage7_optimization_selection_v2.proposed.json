@@ -1,0 +1,141 @@
+{
+  "record": "D017",
+  "stage": "STAGE_7_APPROVAL_PENDING",
+  "heldout_authorized": false,
+  "proposed_at": "2026-12-09T00:56:13+08:00",
+  "approved_optimization_receipt_sha256": "62c6f79510ab6ce46d7b71a0ab34efe1c5b4840db9526aac4035043626dbd0b6",
+  "analysis_sha256": "4443e5c5f266a25be0659fde0e2492bbee565e8bb2c607658a5f380d603d8adb",
+  "source_commit": "edf3e333ccee44236b10068e6955065fdf9f60c4",
+  "selection_rule": "D015 validation-only rule",
+  "learned_recommendation": "ALL \u03b3=0.995, 150k",
+  "selected_checkpoint_ids": [
+    {
+      "seed": 11,
+      "decision": 105000,
+      "path": "checkpoints/stage7_optimization_v2/ALL_g0.995_11/step_105000.pt",
+      "sha256": "acc14a8687cf5b00736cf9980d1212b4ab9f6878bed9fc4d2fb1c351535ce13a",
+      "metrics": {
+        "sessions": 1503,
+        "target_kwh": 24897.07072722222,
+        "delivered_kwh": 24889.623560480766,
+        "unmet_kwh": 7.447166741456536,
+        "electricity_cost_usd": 1990.7329509585231,
+        "cost_per_delivered_kwh": 0.07998244513908069,
+        "target_fulfillment": 0.9997008818096295,
+        "completion": 0.9966733200266135,
+        "mean_deficit_kwh": 0.0049548680914547815,
+        "peak_kw": 125.00000000000003,
+        "objective_usd": 1994.709737998461,
+        "hard_violations": 0,
+        "individually_infeasible": {
+          "count": 0,
+          "target_kwh": 0.0,
+          "fulfillment": null
+        }
+      }
+    },
+    {
+      "seed": 22,
+      "decision": 120000,
+      "path": "checkpoints/stage7_optimization_v2/ALL_g0.995_22/step_120000.pt",
+      "sha256": "d76700af479bd54a553f8eecbaf3508a5fe033c27474c385a8192e01bb242610",
+      "metrics": {
+        "sessions": 1503,
+        "target_kwh": 24897.07072722222,
+        "delivered_kwh": 24876.793586852968,
+        "unmet_kwh": 20.277140369253466,
+        "electricity_cost_usd": 1996.4281989045965,
+        "cost_per_delivered_kwh": 0.08025263352105315,
+        "target_fulfillment": 0.9991855612014998,
+        "completion": 0.9933466400532269,
+        "mean_deficit_kwh": 0.013491111356788734,
+        "peak_kw": 125.00000000000003,
+        "objective_usd": 2007.2561918617778,
+        "hard_violations": 0,
+        "individually_infeasible": {
+          "count": 0,
+          "target_kwh": 0.0,
+          "fulfillment": null
+        }
+      }
+    },
+    {
+      "seed": 33,
+      "decision": 115000,
+      "path": "checkpoints/stage7_optimization_v2/ALL_g0.995_33/step_115000.pt",
+      "sha256": "5180366afb15a6fc4ebd67c84f197719f65c9011e3707a289eaa3f8aff9cd6d0",
+      "metrics": {
+        "sessions": 1503,
+        "target_kwh": 24897.07072722222,
+        "delivered_kwh": 24872.963893810476,
+        "unmet_kwh": 24.106833411743988,
+        "electricity_cost_usd": 1988.6299460366406,
+        "cost_per_delivered_kwh": 0.07995146676233073,
+        "target_fulfillment": 0.9990317401723333,
+        "completion": 0.9960079840319361,
+        "mean_deficit_kwh": 0.016039143986522945,
+        "peak_kw": 125.00000000000003,
+        "objective_usd": 2001.502995078512,
+        "hard_violations": 0,
+        "individually_infeasible": {
+          "count": 0,
+          "target_kwh": 0.0,
+          "fulfillment": null
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "decision": 120000,
+      "path": "checkpoints/stage7_optimization_v2/ALL_g0.995_44/step_120000.pt",
+      "sha256": "9a1ad55e7d6a799ca71bd0a0e2efe3d80baba5e48b2b1e026ee9f1a1e237aba8",
+      "metrics": {
+        "sessions": 1503,
+        "target_kwh": 24897.07072722222,
+        "delivered_kwh": 24885.594765401915,
+        "unmet_kwh": 11.47596182030731,
+        "electricity_cost_usd": 1990.1067086752598,
+        "cost_per_delivered_kwh": 0.0799702288587483,
+        "target_fulfillment": 0.9995390637739661,
+        "completion": 0.9973386560212908,
+        "mean_deficit_kwh": 0.007635370472593021,
+        "peak_kw": 125.00000000000003,
+        "objective_usd": 1996.234872287304,
+        "hard_violations": 0,
+        "individually_infeasible": {
+          "count": 0,
+          "target_kwh": 0.0,
+          "fulfillment": null
+        }
+      }
+    },
+    {
+      "seed": 55,
+      "decision": 120000,
+      "path": "checkpoints/stage7_optimization_v2/ALL_g0.995_55/step_120000.pt",
+      "sha256": "b0473f288382a969aae7b475263039e0d323ec6af654bc7bdb8a9ebb9ec2116b",
+      "metrics": {
+        "sessions": 1503,
+        "target_kwh": 24897.07072722222,
+        "delivered_kwh": 24893.886406818387,
+        "unmet_kwh": 3.1843204038374346,
+        "electricity_cost_usd": 1996.5899879990982,
+        "cost_per_delivered_kwh": 0.08020402902827724,
+        "target_fulfillment": 0.9998721006001581,
+        "completion": 0.9986693280106453,
+        "mean_deficit_kwh": 0.0021186429832584395,
+        "peak_kw": 125.00000000000003,
+        "objective_usd": 1998.2904150947475,
+        "hard_violations": 0,
+        "individually_infeasible": {
+          "count": 0,
+          "target_kwh": 0.0,
+          "fulfillment": null
+        }
+      }
+    }
+  ],
+  "confirmatory_v1_e1_e2_e3_proposal_sha256": "bd9ebb800237e14cbcfdf79b1152ebb71c96930e8b14846ed38bbcb8ad1a3470",
+  "confirmatory_v1_e1_e2_e3_preserved": true,
+  "optional_e6_requires_separate_approval": true
+}

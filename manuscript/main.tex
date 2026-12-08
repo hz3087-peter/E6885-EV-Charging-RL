@@ -1,0 +1,183 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage[preprint]{icml2026}
+\urlstyle{same}
+\input{course_notice.tex}
+\icmltitlerunning{Cost- and Deadline-Aware RL for Workplace EV Charging}
+\input{figures/numbers.tex}
+\begin{document}
+\twocolumn[
+\icmltitle{Cost- and Deadline-Aware Deep Reinforcement Learning for Workplace EV Charging: A Counterfactual Study Using ACN-Data/JPL}
+\begin{icmlauthorlist}
+\icmlauthor{Haojia Zhu (hz3087)}{}
+\icmlauthor{Hong Chen (hc3605)}{}
+\end{icmlauthorlist}
+\icmlkeywords{Reinforcement learning, electric vehicle charging, deadline scheduling}
+\vskip 0.25in
+]
+\printCourseNotice
+\begin{abstract}
+Workplace charging must trade off time-of-use expense against the risk of vehicles leaving undercharged. We build a constraint-preserving counterfactual replay from ACN-Data/JPL, where delivered energy serves as a target proxy and the recorded unplug time is declared at arrival. On \TestSessions{} held-out sessions, a deadline-aware deep Q-network (DA-DQN) raised mean fulfillment from \DQNFulfillment\% to \DAFulfillment\% relative to standard DQN, but increased mean expense by \$3.14. The paired moving-block interval for the expense difference included zero. A cost-aware least-laxity heuristic had the lowest observed penalized objective at all three modeled capacity limits. A separately labeled exploratory Double DQN improved both primary metrics over DA-DQN at nominal capacity, yet remained behind the heuristic. The results qualify the value of deadline information in a learned dispatcher under this replay's assumptions.
+\end{abstract}
+
+\section{Introduction}
+Workplace electric vehicles often remain plugged in longer than they need to charge. A station can use that slack to move charging out of expensive hours, but simultaneous requests compete for shared power. When a vehicle departs, lost service cannot be recovered. An expense-only comparison can therefore reward a policy that serves fewer kilowatt-hours. The central question is whether a learned dispatcher can use deadlines to improve fulfillment without sacrificing cost, and whether it can match a rule that already exploits the publicly known tariff.
+
+We ask three questions. \textbf{RQ1.} Under the same nominal cap and feasibility engine, does deadline-aware DQN improve the joint cost--service outcome over standard DQN and deterministic scheduling? \textbf{RQ2.} Does the service advantage survive transfer to tighter and looser caps using the same checkpoints? \textbf{RQ3.} Do explicit laxity observations and potential-based shaping help separately, and do their effects combine additively? The exploratory E6 analysis asks whether an optimized Double DQN narrows the remaining gap.
+
+Our contributions are:
+\begin{enumerate}
+\item An event-driven counterfactual replay of a fixed workplace cohort, with explicit information boundaries and a shared constrained dispatch layer. A policy chooses a rule and station budget rather than unconstrained individual setpoints.
+\item A controlled, chronological holdout comparison of cost and fulfillment, including fixed-checkpoint capacity transfer and a matched factorial ablation that separates urgency inputs from shaping.
+\item An evidence-based comparison of the two learned generations with a structured tariff-aware heuristic. We report where optimization helps, where it falls short, and which explanations the frozen design can support.
+\end{enumerate}
+The contribution is the replay interface, comparison design, and empirical findings. DQN, Double DQN, EDF, LLF, and potential-based shaping are established methods.
+
+\section{Related Work}
+\paragraph{Workplace charging and constrained dispatch.}
+ACN-Data provides observed workplace sessions \citep{lee2019}. ACN-Sim models charger and network behavior, while SustainGym uses realistic sources of uncertainty to benchmark learning in energy systems \citep{acnsim,sustaingym}. In deployed ACN systems, \citet{framework} use model predictive control and convex optimization with more detailed electrical constraints. Our pooled replay abstracts away phase and feeder constraints to hold physical feasibility fixed while varying how policies prioritize requests. The resulting conclusions concern the replay, not ACN deployment performance.
+
+\paragraph{Deadline-aware allocation.}
+\citet{sllf} improve on hard laxity ordering with a smoothed online schedule and analyze feasibility under resource augmentation. \citet{deadlinebandit} use index policies for stochastic deadline jobs under shared capacity. These results motivate remaining service time relative to departure as a state variable. Our cost-aware comparator uses a tariff filter followed by LLF. It is not the smoothed algorithm, an index policy, or a global optimizer.
+
+\paragraph{Learning to schedule.}
+\citet{caorl} use a customized actor--critic for online charging under uncertain future requests. That work illustrates a direct learning approach; we ask a narrower question about a discrete learned rule selector with declared session information and a common feasibility engine. The learning components follow DQN \citep{mnih2015}, Double DQN \citep{vanhasselt2016}, and potential shaping \citep{ng1999}. Our ablation concerns how these components behave in this specific representation and action set.
+
+\section{Counterfactual Replay and Dispatch}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{figures_v2/architecture.pdf}
+\caption{Frozen decision and training interface. The policy selects one rule and budget for the next decision period, while the dispatcher responds to intervening events. The feedback path computes accumulated charge cost and departure deficit. Only training inserts samples into replay, computes TD targets, or updates weights. The dashed path updates the online network; its weights are periodically copied to the target network.}
+\label{fig:architecture}
+\end{figure*}
+\subsection{Cohort and information}
+The cohort contains 38 ports from the JPL Arroyo Garage and 4,403 training, 1,503 validation, and \TestSessions{} held-out sessions. The test window covers 49 local dates from 13 November through 31 December 2019, including 38 arrival dates. Session $i$ has arrival $a_i$, unplug time $b_i$, and historical metered delivery $E_i$. The replay treats $E_i$ as a target proxy and discloses $b_i$ as a deadline on arrival. Policies do not know future arrivals. The public energy-only tariff $c(t)$ follows the frozen local clock schedule adapted from \citet{pricing}. It is a modeled input, not a measured JPL bill.
+
+\subsection{Decision process and state transitions}
+Following ELEN E6885 Lecture~2, we describe the simulator by state, action, transition, and reward. At decision $j$, the replay state $x_j$ includes the clock, event position, previous mean load, and active requests with their arrival, departure, port, and remaining energy. The policy sees $o_j=g(x_j)$, not the future-event tape. The process is Markov given the full replay state; under uncertain demand the observation need not be Markov. This matters when interpreting Bellman learning from $o_j$. An episode is an uninterrupted chronological partition, with no reset at midnight.
+
+At each 15-minute tick, V1 chooses
+\begin{equation}
+ \mathcal A_1=\{\mathrm{idle}\}\cup
+ \big(\{\mathrm{equal\ share},\mathrm{EDF},\mathrm{LLF}\}\times\{0.5,1\}\big).
+ \label{eq:actions}
+\end{equation}
+EDF prioritizes earliest declared deadline, and LLF prioritizes minimum laxity $\ell_i(t)=b_i-t-e_i(t)/\bar p_i$ with all time terms in hours. V2 adds half- and full-budget cost-aware LLF actions. One action is latched to the next decision, but the shared dispatcher reapplies its rule at physical events. Let $p_{ik}$ denote port $i$'s power during an event interval of $h_k$ hours, and let $\rho_j$ be the selected budget fraction for the enclosing decision. For connected requests the engine enforces
+\begin{align}
+ 0\le p_{ik}\le\bar p_i,\quad p_{ik}h_k&\le e_{ik},\\
+ \sum_i p_{ik}&\le \rho_j B,\\
+ e_{i,k+1}&=e_{ik}-p_{ik}h_k.
+ \label{eq:transition}
+\end{align}
+Here $\bar p_i=6.6$ kW, $B$ is the modeled station cap, and idle sets $\rho_j=0$. Power is zero outside $[a_i,b_i)$. Arrivals add a target, segment integration consumes it, and unplug removes the request and books any deficit once. The event clock includes arrivals, departures, tariff boundaries, target completions, and decision ticks. It therefore accounts for partial quarter-hours without crediting energy outside connection windows.
+
+\subsection{Observations and training objective}
+The standard observation contains 159 inputs: seven clock, tariff, station-cap and previous-load features plus four fields for each of 38 ordered ports. The fields are activity, remaining target, remaining connection time, and port limit. DA-DQN adds 38 signed laxities and two station summaries (199 inputs). V2 adds four known future rate samples and four aggregates of current connected demand (207 inputs). It still does not observe future session arrivals.
+
+Let $d_i$ be the remaining target after eligible charging up to $b_i$. The held-out metrics are modeled expense $C$, pooled fulfillment $F$, and the penalized objective $J$:
+\begin{align}
+ C &= \sum_k c(t_k)h_k\sum_i p_{ik} ,\\
+ F &= 1-\frac{\sum_i d_i}{\sum_i E_i} ,\\
+ J &= C+\lambda\sum_i d_i,\qquad
+ \lambda=0.534~\mathrm{USD/kWh}.
+ \label{eq:objectives}
+\end{align}
+The base reward at decision $j$ is $r_j=-(\Delta C_j+\lambda\Delta D_j)/K$, where $\Delta D_j$ contains only deficits booked in that decision interval and $K=0.267\times42.2769$. The learned objective is the expected \emph{discounted} sum of these rewards or their shaped counterparts. Checkpoint scoring and held-out evaluation use the \emph{undiscounted}, unshaped $J$; lower expense is interpreted jointly with $F$.
+
+The shaping variants use $\tilde r_j=r_j+\gamma\Phi(x_{j+1})-\Phi(x_j)$, with zero potential at empty and terminal states and a normalized, bounded penalty on urgent remaining demand. The exact potential is in the supplement. With the same training discount, the potential differences telescope on a complete episode. This identity does not imply invariant learning performance with finite replay, approximation error, or an observation that omits part of the state.
+
+
+
+\subsection{Bellman Targets and Function Approximation}
+ELEN E6885 Lecture~3's Bellman optimality backup motivates the one-step target, and Lecture~7's function approximation and replay motivate the shared two-layer, 128-unit network. Write online parameters as $w$, target parameters as $\bar w$, and the terminal flag as $z_j$. For the learned variant's reward $R_j$ (base or shaped), V1 uses
+\begin{equation}
+ y^{\mathrm{DQN}}_j=R_j+\gamma(1-z_j)
+ \max_{a'}Q_{\bar w}(o_{j+1},a').
+\end{equation}
+The exploratory V2 uses the online network for selection and the target network for evaluation:
+\begin{align}
+ a^\star&=\arg\max_aQ_w(o_{j+1},a),\\
+ y^{\mathrm{DDQN}}_j&=R_j+\gamma(1-z_j)Q_{\bar w}(o_{j+1},a^\star).
+\end{align}
+For each minibatch of size $m$, minimize
+\begin{equation}
+ \mathcal L(w)=\frac{1}{m}\sum_{j=1}^m
+ \operatorname{Huber}_1\!\big(Q_w(o_j,a_j)-y_j\big).
+\end{equation}
+Adam updates the online weights, gradients are clipped, and target parameters are periodically copied from the online network. Training is $\epsilon$-greedy; held-out execution is greedy with no updates (Figure~\ref{fig:architecture}). V1 uses discount 0.99. V2's selected discount is 0.995. Both use the same unshaped reporting objective.
+
+\begin{table*}[t]
+\caption{Confirmatory E1 at 125 kW. Learned policies show mean $\pm$ sample SD across five seed checkpoints. Deterministic methods ran once on the same trace. Fulfillment is pooled by target energy; $J$ includes booked departure deficits.}
+\label{tab:e1}
+\centering
+\begin{tabular}{lrrr}
+\toprule Policy & Expense (USD) & Fulfillment (\%) & Penalized objective (USD) \\
+\midrule
+Immediate & 1,716.18 & 99.695 & 1,753.33 \\
+EDF & 1,722.58 & 99.965 & 1,726.89 \\
+LLF & 1,715.03 & 99.985 & 1,716.85 \\
+Cost-aware & 1,708.18 & 99.985 & 1,710.00 \\
+DQN & 1,721.54 $\pm$ 4.81 & 99.392 $\pm$ 0.356 & 1,795.51 $\pm$ 45.83 \\
+DA-DQN & 1,724.68 $\pm$ 3.34 & 99.704 $\pm$ 0.183 & 1,760.70 $\pm$ 23.56 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Evaluation and Results}
+\paragraph{Frozen conditions.}
+All V1 variants share 100,000 decisions and five matched seeds. The nominal station cap is 125~kW. E2 reuses the nominal checkpoints unchanged at 100 and 150~kW. We selected checkpoints by validation $J$, breaking ties by higher fulfillment and earlier decision. The penalty and heuristic threshold come from validation calibration. E3 toggles laxity inputs and shaping independently. E6 is a separate, exploratory held-out comparison of the V2 recipe selected after 55 train/validation runs. Each policy uses the same held-out trace and target proxy.
+
+\subsection{E1: Nominal Cost and Service}
+DA-DQN reduced mean unmet energy from 138.52 to 67.45~kWh, a reduction of 71.07~kWh (51.3\%). Fulfillment rose by \PairedFulfillment{} percentage points and $J$ fell by \$34.81, although modeled expense rose by \$3.14 (Table~\ref{tab:e1}). This demonstrates a service trade-off over standard DQN, not a simultaneous reduction in expense.
+
+To account for temporal dependence, we use 2,000 paired moving-block draws of seven calendar days. Every session contributes its full totals to its arrival date, including overnight delivery. We resample matching days across policies, preserve zero-arrival dates, pool denominators within each seed, and average paired differences across seeds. The 95\% intervals for DA-DQN minus DQN are \CostInterval{} USD and \FulfillmentInterval{} percentage points. The fulfillment interval stays above zero on this trace; the cost interval crosses zero. The table's sample SD across training seeds measures variation among fitted policies and is not a trace confidence interval.
+
+
+
+\subsection{E2: Capacity Robustness Without Retuning}
+At 100~kW, DA-DQN lowered unmet energy from 306.47 to 190.60~kWh relative to DQN (37.8\%). At 150~kW it lowered the corresponding values from 109.79 to 44.70~kWh (59.3\%). Thus the service advantage held at each tested cap, but expense was higher at each cap. Absolute energy improvements and percent improvements give different perspectives because the DQN deficit denominator changes with capacity. Cost-aware LLF left approximately 3.40~kWh unmet at all caps and had the lowest $J$ at each. At 100~kW, immediate charging spent \$19.98 less than cost-aware LLF while leaving 343.31~kWh unmet. The transfer evidence favors deadline awareness for service over DQN and illustrates why cost alone can reverse a service ranking (Figure~\ref{fig:capacity}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{figures_v2/capacity_tradeoff.pdf}
+\caption{Confirmatory E2. Every learned method reuses its 125 kW checkpoints at all three caps. Expense is on the left and unmet energy is on a log scale on the right. Error bars for learned policies show one sample SD across the five seeds.}
+\label{fig:capacity}
+\end{figure*}
+
+\subsection{E3: Non-additive Urgency Effects}
+Averaging across the presence and absence of shaping, the laxity-feature main effect was $+0.240$ percentage points of fulfillment and $-\$28.66$ in $J$. The shaping main effect was $+0.072$ percentage points and $-\$6.15$, respectively. The interaction was $-0.223$ percentage points and $+\$32.00$ in $J$, so the combined result did not equal the sum of the two isolated effects. In fact, feature-only had a lower observed objective than the combined variant (\$1,750.85 vs.\ \$1,760.70). The five-seed interaction SD for $J$ was \$68.40. These contrasts describe the frozen variants with uncertainty, and the larger feature-enabled input layer prevents a pure information-versus-parameter-count attribution.
+
+\subsection{E6: Exploratory V2 Policy}
+The selected Double DQN uses the cost-aware actions, tariff lookahead, and connected-demand summaries, with 44,297 trainable parameters and a 150,000-decision budget. On the nominal held-out replay, it averaged \$\VTwoCost{} expense and \VTwoFulfillment\% fulfillment. Relative to V1 DA-DQN, this is \$3.87 less expense and a 0.211-percentage-point fulfillment improvement. Mean unmet energy fell from 67.45 to 19.47~kWh (71.1\%). These gains narrow the learned gap. Relative to cost-aware LLF, V2 still spent \$12.63 more and fell short by 0.071 percentage points. Because E6 bundles architecture, features, actions, and budget, it cannot isolate which change explains the gain or substitute for E1--E3.
+
+\section{Discussion and Limitations}
+\paragraph{Why the structured rule remains a strong baseline.}
+The cost-aware rule had lower expense and higher fulfillment than either confirmatory learned policy at nominal capacity, and it kept the lowest $J$ across all three caps. Three properties help interpret this comparison. First, every policy is given the same declared deadlines and public tariff, but V1's network observes only present and next-tick rates. The rule computes strictly cheaper charging opportunities from the next decision to each request's deadline using the full posted schedule. This is a difference in representation and use of public information, not access to future arrivals. V2 partially widens network visibility through four fixed lookahead samples.
+
+Second, V1 chooses from global allocator orders and half/full station budgets. The heuristic has a request-specific defer-or-serve filter before allocating full budget by LLF. V1 can choose full power; it cannot express that particular eligibility filter through its original action menu. V2 adds both budget forms of the filter. Its frozen action logs nevertheless show that the full-budget cost-aware action was selected on only 11.8\% of test ticks pooled across its five seeds, including empty-station ticks. This documents different dispatcher choices, not the cost or service effect of any individual action.
+
+\newpage
+Third, the cheaper-time comparison encodes deadline and tariff structure directly, whereas the learned selector must infer when to use its rules from finite replay and a penalized discounted reward. The strong heuristic results are consistent with that structural advantage. Neither this comparison nor the bundled V2 extension identifies the causal effect of tariff access, per-request gating, reward discounting, or optimization budget. The filter estimates each request's cheaper charging opportunities independently of future competition.
+
+\paragraph{Scope and generalizability.}
+The replay uses a single workplace garage and a single late-year period. Delivered energy is a proxy for desired service, and treating unplug time as an exact declared deadline favors methods that can exploit known slack. In deployment, deadlines and targets can be revised or unobserved. The power pool omits phase constraints and non-EV load, and the model omits demand charges and realized billing. 
+
+\newpage
+\paragraph{Statistical scope.}
+The test data cover a single chronological trace, and learned policy results reflect five fitted seeds. The paired block intervals quantify sensitivity to the composition of this trace with the checkpoints fixed. Generalization across sites or years would require additional independent traces. The evaluation and checkpoint selections were fixed before test access.
+
+\begin{samepage}
+\section{Conclusion}
+DA-DQN reduced unmet energy at all tested capacities and incurred higher mean modeled expense than standard DQN. The factorial results showed non-additive effects, and the exploratory V2 comparison narrowed the gap with cost-aware LLF. The heuristic still achieved the lowest penalized objective at every tested cap. Its performance makes it an important comparator for learned rule selection under declared deadlines and a shared tariff.
+
+\end{samepage}
+
+\clearpage
+\raggedbottom
+\input{bibliography_print.tex}
+\newpage
+\input{contributions.tex}
+\end{document}

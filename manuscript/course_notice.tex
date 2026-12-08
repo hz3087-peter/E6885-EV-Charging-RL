@@ -1,0 +1,11 @@
+% The course byline uses names and CUIDs only. Keep the ICML style file intact
+% and print the template's preprint notice without its correspondence block.
+\makeatletter
+\newcommand{\printCourseNotice}{%
+  \global\icml@noticeprintedtrue
+  {\let\thefootnote\relax\footnotetext{%
+    \hspace*{-\footnotesep}ELEN E6885 course project.\\
+    \Notice@String
+  }}%
+}
+\makeatother

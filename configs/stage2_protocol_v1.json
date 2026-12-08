@@ -1,0 +1,54 @@
+{
+  "protocol_version": "stage2_v1",
+  "state": "PROPOSED_PENDING_BOTH_OWNERS",
+  "stage1_checkpoint": "70500e56c426428a676ce06ae659516410dade65",
+  "stage1_decision": "D011",
+  "source_manifest_record": "stage1_jpl_approved_v1",
+  "stage1_gate_config": "configs/stage1_jpl_audit.json",
+  "stage1_gate_config_sha256": "2290078ad5e810c41485f996d5bf4343e7cd7d62fd916e31092b44c21836e38a",
+  "held_out_default": "DENY",
+  "partition_episode": "continuous",
+  "decision_minutes": 15,
+  "partial_slot": "causal events under latched action",
+  "port_order": "lexical_topology_port_label",
+  "port_count": 38,
+  "normalization": {
+    "energy_kwh_training_p95": 42.2769,
+    "window_hours_training_p95": 11.17381,
+    "price_usd_per_kwh": 0.267,
+    "port_kw": 6.6,
+    "pool_kw": 125
+  },
+  "observations": {
+    "global": ["local_time_sine", "local_time_cosine", "weekday", "price_current", "price_next_tick", "capacity", "previous_tick_mean_load"],
+    "per_port": ["active", "remaining_kwh", "declared_hours_remaining", "port_limit"],
+    "urgency_per_port": ["signed_laxity"],
+    "urgency_global": ["minimum_active_laxity", "fraction_active_laxity_le_one_slot"]
+  },
+  "actions": [
+    {"id":0,"rule":"idle","fraction":0},
+    {"id":1,"rule":"equal_share","fraction":0.5},
+    {"id":2,"rule":"edf","fraction":0.5},
+    {"id":3,"rule":"llf","fraction":0.5},
+    {"id":4,"rule":"equal_share","fraction":1},
+    {"id":5,"rule":"edf","fraction":1},
+    {"id":6,"rule":"llf","fraction":1}
+  ],
+  "baseline": {"lambda_multipliers_of_max_rate":[2,5,10],"theta_hours":[0,0.25,0.5],"calibration_fulfillment_gap":0.001},
+  "shaping": {"laxity_threshold_hours":0.25,"urgency_ramp_hours":0.5,"terminal_potential":0},
+  "dqn": {
+    "architecture_hidden":[128,128],"activation":"ReLU","optimizer":"Adam","learning_rate":0.0003,
+    "discount":0.99,"loss":"Huber","huber_delta":1,"gradient_clip_l2":10,
+    "replay_capacity":100000,"batch_size":128,"starts_at_decision":2000,"updates_per_decision":1,
+    "target_sync_decisions":1000,"checkpoint_every_decisions":5000,"decisions_per_seed":100000,
+    "epsilon_start":1,"epsilon_end":0.05,"epsilon_decay_fraction":0.6,"seeds":[11,22,33,44,55],"device":"cpu",
+    "variants":["basic_unshaped","urgency_unshaped","basic_shaped","urgency_shaped"]
+  },
+  "evaluation": {
+    "primary_metrics":["electricity_cost_usd","target_fulfillment"],
+    "completion_absolute_kwh":0.1,"completion_relative":0.01,
+    "energy_roundoff_kwh":1e-8,"power_roundoff_kw":1e-7,
+    "capacity_cases_kw":[100,125,150],"block_days":7,"block_bootstrap_resamples":2000,"block_bootstrap_seed":6885,
+    "independent_final_holdout_gate":"stage7_owner_approval"
+  }
+}

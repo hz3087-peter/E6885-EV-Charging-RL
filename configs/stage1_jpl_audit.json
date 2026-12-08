@@ -1,0 +1,74 @@
+{
+  "status": "stage1_technical_audit_pending_owner_approval",
+  "inputs": [
+    {
+      "path": "data/raw/global_feasibility_v1/jpl_2019-05-01_2019-08-31.csv.gz",
+      "bytes": 185107,
+      "sha256": "b8e602313ce5bcfd37cd6565075754544bf0987e570bd543037749bc6d62f057",
+      "source": "https://raw.githubusercontent.com/chrisyeh96/sustaingym/main/sustaingym/data/evcharging/acn_data/jpl/2019-05-01%202019-08-31.csv.gz"
+    },
+    {
+      "path": "data/raw/global_feasibility_v1/jpl_2019-09-01_2019-12-31.csv.gz",
+      "bytes": 178046,
+      "sha256": "f420bb0066e75c7febaa2bfd27112fdc65e60765049bde3615f727ff9ae6ed55",
+      "source": "https://raw.githubusercontent.com/chrisyeh96/sustaingym/main/sustaingym/data/evcharging/acn_data/jpl/2019-09-01%202019-12-31.csv.gz"
+    }
+  ],
+  "topology": {
+    "path": "references/research/acn_jpl_model_reference/jpl_acn_reference.py",
+    "sha256": "0a8c9de3c972995dd323e3c2a976bff8511b795553f3926b60251b5418d6140d"
+  },
+  "timezone": "America/Los_Angeles",
+  "slot_minutes": 15,
+  "splits_local_half_open": {
+    "train": [
+      "2019-05-01",
+      "2019-09-25"
+    ],
+    "validation": [
+      "2019-09-25",
+      "2019-11-13"
+    ],
+    "test": [
+      "2019-11-13",
+      "2020-01-01"
+    ]
+  },
+  "nominal_port_kw": 6.6,
+  "low_port_kw": 3.3,
+  "capacity_kw": {
+    "nominal": 125,
+    "levels": [
+      100,
+      125,
+      150
+    ],
+    "basis": "hypothetical EV-only pooled cap; anchored to 150 kW ACN-Sim topology, not site headroom"
+  },
+  "energy": {
+    "field": "delivered_energy (kWh)",
+    "eta": 1.0,
+    "basis": "same-side metered AC proxy, not physical unit efficiency"
+  },
+  "deadline": "observed disconnect replayed as an explicit counterfactual declaration at arrival, same for every method",
+  "tariff": {
+    "basis": "Lee et al. Table I energy-only counterfactual",
+    "currency": "USD",
+    "summer_rates": [
+      0.267,
+      0.0925,
+      0.0562
+    ],
+    "winter_rates": [
+      0.087,
+      0.075,
+      0.061
+    ],
+    "flat_control": 0.15
+  },
+  "thresholds": {
+    "test_active_days": 30,
+    "min_slack_fraction": 0.25,
+    "min_competing_day_fraction": 0.1
+  }
+}

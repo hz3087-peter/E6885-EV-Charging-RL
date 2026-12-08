@@ -1,0 +1,225 @@
+{
+  "inputs": [
+    {
+      "path": "data/raw/global_feasibility_v1/jpl_2019-05-01_2019-08-31.csv.gz",
+      "bytes": 185107,
+      "sha256": "b8e602313ce5bcfd37cd6565075754544bf0987e570bd543037749bc6d62f057",
+      "source": "https://raw.githubusercontent.com/chrisyeh96/sustaingym/main/sustaingym/data/evcharging/acn_data/jpl/2019-05-01%202019-08-31.csv.gz",
+      "rows": 6026,
+      "gzip_csv_parse": "PASS"
+    },
+    {
+      "path": "data/raw/global_feasibility_v1/jpl_2019-09-01_2019-12-31.csv.gz",
+      "bytes": 178046,
+      "sha256": "f420bb0066e75c7febaa2bfd27112fdc65e60765049bde3615f727ff9ae6ed55",
+      "source": "https://raw.githubusercontent.com/chrisyeh96/sustaingym/main/sustaingym/data/evcharging/acn_data/jpl/2019-09-01%202019-12-31.csv.gz",
+      "rows": 5804,
+      "gzip_csv_parse": "PASS"
+    }
+  ],
+  "structural": {
+    "raw_rows": 11830,
+    "missing_core_fields": {
+      "arrival": 0,
+      "departure": 0,
+      "session_id": 0,
+      "station_id": 0,
+      "delivered_energy (kWh)": 0
+    },
+    "nonpositive_duration": 0,
+    "nonpositive_energy": 0,
+    "duplicate_session_rows": 0,
+    "structurally_invalid": 0,
+    "valid_outside_outlet_cohort": 4577,
+    "valid_cohort_arrivals_outside_full_window": 0,
+    "mapped_outlets_in_window": 38,
+    "cohort_overlap": {
+      "rows_overlapping_an_earlier_connection": 0,
+      "outlets_with_overlap": 0
+    }
+  },
+  "splits": {
+    "train": {
+      "start_inclusive": "2019-05-01T00:00:00-07:00",
+      "end_exclusive": "2019-09-25T00:00:00-07:00",
+      "calendar_days": 147,
+      "arrival_rows": 4403,
+      "crossing_end_rows": 0,
+      "eligible_rows": 4403,
+      "active_dates": 114,
+      "active_dates_by_iso_week": 22,
+      "overlap_check": {
+        "rows_overlapping_an_earlier_connection": 0,
+        "outlets_with_overlap": 0
+      }
+    },
+    "validation": {
+      "start_inclusive": "2019-09-25T00:00:00-07:00",
+      "end_exclusive": "2019-11-13T00:00:00-08:00",
+      "calendar_days": 49,
+      "arrival_rows": 1503,
+      "crossing_end_rows": 0,
+      "eligible_rows": 1503,
+      "active_dates": 40,
+      "active_dates_by_iso_week": 8,
+      "overlap_check": {
+        "rows_overlapping_an_earlier_connection": 0,
+        "outlets_with_overlap": 0
+      }
+    },
+    "test": {
+      "start_inclusive": "2019-11-13T00:00:00-08:00",
+      "end_exclusive": "2020-01-01T00:00:00-08:00",
+      "calendar_days": 49,
+      "arrival_rows": 1347,
+      "crossing_end_rows": 0,
+      "eligible_rows": 1347,
+      "active_dates": 38,
+      "active_dates_by_iso_week": 8,
+      "overlap_check": {
+        "rows_overlapping_an_earlier_connection": 0,
+        "outlets_with_overlap": 0
+      }
+    }
+  },
+  "tariff_coverage": {
+    "train": {
+      "slots": 14112,
+      "missing_rates": 0
+    },
+    "validation": {
+      "slots": 4708,
+      "missing_rates": 0
+    },
+    "test": {
+      "slots": 4704,
+      "missing_rates": 0
+    }
+  },
+  "training_diagnostics": {
+    "6.6": {
+      "assumed_port_kw": 6.6,
+      "training_sessions": 4403,
+      "energy_kwh_quantiles": {
+        "0": 0.508,
+        "0.25": 6.936,
+        "0.5": 11.783,
+        "0.75": 19.7435,
+        "0.95": 42.2769,
+        "1": 65.675
+      },
+      "duration_hours_quantiles": {
+        "0": 0.29333,
+        "0.25": 5.17639,
+        "0.5": 9.06472,
+        "0.75": 9.86167,
+        "0.95": 11.17381,
+        "1": 34.1975
+      },
+      "implied_mean_kw_quantiles": {
+        "0": 0.05768,
+        "0.25": 0.90051,
+        "0.5": 1.69783,
+        "0.75": 3.22497,
+        "0.95": 6.00995,
+        "1": 6.67713
+      },
+      "slack_hours_quantiles": {
+        "0": -0.08169,
+        "0.25": 2.64634,
+        "0.5": 5.92795,
+        "0.75": 8.11696,
+        "0.95": 9.82027,
+        "1": 32.07295
+      },
+      "sessions_with_at_least_one_slot_slack": 4237,
+      "slack_fraction": 0.9622984328866682,
+      "individually_infeasible_retained": 2,
+      "cross_midnight_sessions_retained": 12,
+      "denominator_training_calendar_days": 147,
+      "modeled_immediate_peak_kw": 244.2,
+      "days_above_cap": {
+        "100": {
+          "count": 91,
+          "fraction": 0.6190476190476191
+        },
+        "125": {
+          "count": 91,
+          "fraction": 0.6190476190476191
+        },
+        "150": {
+          "count": 91,
+          "fraction": 0.6190476190476191
+        }
+      }
+    },
+    "3.3": {
+      "assumed_port_kw": 3.3,
+      "training_sessions": 4403,
+      "energy_kwh_quantiles": {
+        "0": 0.508,
+        "0.25": 6.936,
+        "0.5": 11.783,
+        "0.75": 19.7435,
+        "0.95": 42.2769,
+        "1": 65.675
+      },
+      "duration_hours_quantiles": {
+        "0": 0.29333,
+        "0.25": 5.17639,
+        "0.5": 9.06472,
+        "0.75": 9.86167,
+        "0.95": 11.17381,
+        "1": 34.1975
+      },
+      "implied_mean_kw_quantiles": {
+        "0": 0.05768,
+        "0.25": 0.90051,
+        "0.5": 1.69783,
+        "0.75": 3.22497,
+        "0.95": 6.00995,
+        "1": 6.67713
+      },
+      "slack_hours_quantiles": {
+        "0": -9.10372,
+        "0.25": 0.07997,
+        "0.5": 3.54535,
+        "0.75": 6.69345,
+        "0.95": 8.88841,
+        "1": 29.94841
+      },
+      "sessions_with_at_least_one_slot_slack": 3227,
+      "slack_fraction": 0.7329093799682035,
+      "individually_infeasible_retained": 1038,
+      "cross_midnight_sessions_retained": 12,
+      "denominator_training_calendar_days": 147,
+      "modeled_immediate_peak_kw": 125.39999999999999,
+      "days_above_cap": {
+        "100": {
+          "count": 91,
+          "fraction": 0.6190476190476191
+        },
+        "125": {
+          "count": 3,
+          "fraction": 0.02040816326530612
+        },
+        "150": {
+          "count": 0,
+          "fraction": 0.0
+        }
+      }
+    }
+  },
+  "technical_checks": {
+    "input_integrity": true,
+    "physical_fields_and_outlet_map": true,
+    "structural_overlap_clear": true,
+    "timestamp_tariff_coverage": true,
+    "test_days": true,
+    "training_slack": true,
+    "training_modeled_competition": true
+  },
+  "test_disclosure": "Full source files parsed for structural checks only. No test energy/slack/congestion distributions, examples, policy outcomes, or tuning exported.",
+  "config_sha256": "2290078ad5e810c41485f996d5bf4343e7cd7d62fd916e31092b44c21836e38a",
+  "pandas_version": "2.2.3"
+}

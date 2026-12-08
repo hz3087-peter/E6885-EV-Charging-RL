@@ -1,0 +1,51 @@
+{
+  "status": "PROPOSED_PENDING_EXPLICIT_APPROVAL_FROM_BOTH_OWNERS",
+  "proposal": "stage7_optimization_amendment_v2",
+  "base_source_commit": "3be4d2ce452f47433e5f9341dd7f311bc1b5cffb",
+  "base_final_config_sha256": "bd9ebb800237e14cbcfdf79b1152ebb71c96930e8b14846ed38bbcb8ad1a3470",
+  "base_stage7_archive_sha256": "89c01ec13fe703aecd2efe8cdc0f08333ba59b2d6ad2b339c04c66c7fc32d046",
+  "allowed_replay_roles": ["train", "validation"],
+  "sealed_replay_artifact_sha256": "8635e4b262956637b1ca032019648e27b68ca72ea05afd459c5aeab5195d7aa6",
+  "checkpoint_every_decisions": 5000,
+  "seeds": [11, 22, 33, 44, 55],
+  "nominal_pool_kw": 125,
+  "nominal_port_kw": 6.6,
+  "lambda_usd_per_kwh": 0.534,
+  "theta_hours": 0,
+  "actions_added": [
+    {"id": 7, "rule": "cost_aware", "fraction": 0.5},
+    {"id": 8, "rule": "cost_aware", "fraction": 1.0}
+  ],
+  "tariff_offsets_minutes": [30, 60, 120, 240],
+  "aggregate_service_horizon_hours": 1,
+  "recipes": {
+    "V1_DA": {"toggles": [], "gamma": [0.97, 0.99, 0.995], "prefixes": [50000, 100000, 150000], "dims_parameters": [199, 7, 43015]},
+    "A": {"toggles": ["A"], "gamma": [0.99], "prefixes": [100000], "dims_parameters": [199, 9, 43273]},
+    "T": {"toggles": ["T"], "gamma": [0.99], "prefixes": [100000], "dims_parameters": [203, 7, 43527]},
+    "G": {"toggles": ["G"], "gamma": [0.99], "prefixes": [100000], "dims_parameters": [203, 7, 43527]},
+    "D": {"toggles": ["D"], "gamma": [0.99], "prefixes": [100000], "dims_parameters": [199, 7, 43015]},
+    "ALL": {"toggles": ["A", "T", "G", "D"], "gamma": [0.97, 0.99, 0.995], "prefixes": [50000, 100000, 150000], "dims_parameters": [207, 9, 44297]},
+    "ALL_BASIC": {"toggles": ["A", "T", "G", "D"], "gamma": [0.99], "prefixes": [50000, 100000, 150000], "dims_parameters": [167, 9, 39177], "control_only": true}
+  },
+  "budget": {
+    "full_runs": 55,
+    "full_training_decisions": 7250000,
+    "scheduled_validation_passes": 1450,
+    "full_matrix_wall_cap_minutes": 30,
+    "benchmark_recipes": ["V1_DA", "ALL", "ALL_BASIC"],
+    "benchmark_seed": 11,
+    "benchmark_decisions_each": 3500,
+    "epsilon_decay_end_decision": 60000
+  },
+  "recommendation": {
+    "reference": ["V1_DA", 0.99, 100000],
+    "fulfillment_noninferiority_margin_absolute": 0.001,
+    "minimum_paired_seeds_with_lower_j": 4,
+    "mean_cost_must_decrease": true,
+    "mean_j_preference_band_usd": 1.0,
+    "convergence_mean_j_change_usd": 1.0,
+    "convergence_mean_fulfillment_change": 0.0005
+  },
+  "confirmatory_v1_matrix_preserved": true,
+  "heldout_authorized": false
+}

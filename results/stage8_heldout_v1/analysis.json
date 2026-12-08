@@ -1,0 +1,1428 @@
+{
+  "evidence": "Held-out fixed matrix. E1\u2013E3 confirmatory and E6 exploratory.",
+  "execution": {
+    "stage": "PASS",
+    "cases": 57,
+    "heldout_sessions": 1347,
+    "heldout_calendar_days": 49,
+    "heldout_active_arrival_dates": 38,
+    "wall_seconds": 11.501928,
+    "bootstrap_e1": {
+      "cost_usd": [
+        -0.9426924660930126,
+        6.0508706218423045
+      ],
+      "fulfillment": [
+        0.001627642783065063,
+        0.00420030319391248
+      ],
+      "undefined_fulfillment_resamples": 0,
+      "block_days": 7,
+      "resamples": 2000,
+      "seed": 6885
+    },
+    "source_commit": "eb22a9a033702ab4832bef9b93b175f76703491e",
+    "freeze_sha256": "479fa38ae097bd1fb35f6a6e02878cba5be6ebf60a254b7a9c6bc33ade6f266c",
+    "raw_run_log_sha256": "c4deba5749b55220352f150fec52e7ff12ac4fe240fe05139b8106358c9030ed"
+  },
+  "conditions": {
+    "100_immediate": {
+      "capacity": 100,
+      "method": "immediate",
+      "cases": 1,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1718.3174365111581,
+          "sample_sd": null
+        },
+        "target_fulfillment": {
+          "mean": 0.9849301643448333,
+          "sample_sd": null
+        },
+        "objective_usd": {
+          "mean": 1901.6474015660042,
+          "sample_sd": null
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.0765798085517075,
+          "sample_sd": null
+        },
+        "unmet_kwh": {
+          "mean": 343.31454130121006,
+          "sample_sd": null
+        },
+        "completion": {
+          "mean": 0.9443207126948775,
+          "sample_sd": null
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.2548734530818189,
+          "sample_sd": null
+        },
+        "peak_kw": {
+          "mean": 100.00000000000001,
+          "sample_sd": null
+        },
+        "delivered_kwh": {
+          "mean": 22438.257146476568,
+          "sample_sd": null
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": null
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": null
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8559854291614392,
+        "sample_sd": null
+      }
+    },
+    "100_edf": {
+      "capacity": 100,
+      "method": "edf",
+      "cases": 1,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1740.6565362352824,
+          "sample_sd": null
+        },
+        "target_fulfillment": {
+          "mean": 0.9958651915716197,
+          "sample_sd": null
+        },
+        "objective_usd": {
+          "mean": 1790.9579663257664,
+          "sample_sd": null
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07672357835739829,
+          "sample_sd": null
+        },
+        "unmet_kwh": {
+          "mean": 94.19743462637437,
+          "sample_sd": null
+        },
+        "completion": {
+          "mean": 0.9829250185597624,
+          "sample_sd": null
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.0699312803462319,
+          "sample_sd": null
+        },
+        "peak_kw": {
+          "mean": 100.00000000000001,
+          "sample_sd": null
+        },
+        "delivered_kwh": {
+          "mean": 22687.374253151404,
+          "sample_sd": null
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": null
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": null
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8559854291614393,
+        "sample_sd": null
+      }
+    },
+    "100_llf": {
+      "capacity": 100,
+      "method": "llf",
+      "cases": 1,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1746.567262822222,
+          "sample_sd": null
+        },
+        "target_fulfillment": {
+          "mean": 0.9998508640567191,
+          "sample_sd": null
+        },
+        "objective_usd": {
+          "mean": 1748.3815551539856,
+          "sample_sd": null
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07667722848848722,
+          "sample_sd": null
+        },
+        "unmet_kwh": {
+          "mean": 3.397551183078087,
+          "sample_sd": null
+        },
+        "completion": {
+          "mean": 0.9977728285077951,
+          "sample_sd": null
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.0025223097127528484,
+          "sample_sd": null
+        },
+        "peak_kw": {
+          "mean": 100.00000000000001,
+          "sample_sd": null
+        },
+        "delivered_kwh": {
+          "mean": 22778.1741365947,
+          "sample_sd": null
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": null
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": null
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8559854291614393,
+        "sample_sd": null
+      }
+    },
+    "100_cost_aware": {
+      "capacity": 100,
+      "method": "cost_aware",
+      "cases": 1,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1738.3003451152304,
+          "sample_sd": null
+        },
+        "target_fulfillment": {
+          "mean": 0.9998508640567203,
+          "sample_sd": null
+        },
+        "objective_usd": {
+          "mean": 1740.11463744698,
+          "sample_sd": null
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07631429695335104,
+          "sample_sd": null
+        },
+        "unmet_kwh": {
+          "mean": 3.39755118305156,
+          "sample_sd": null
+        },
+        "completion": {
+          "mean": 0.9977728285077951,
+          "sample_sd": null
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.0025223097127331554,
+          "sample_sd": null
+        },
+        "peak_kw": {
+          "mean": 100.00000000000001,
+          "sample_sd": null
+        },
+        "delivered_kwh": {
+          "mean": 22778.174136594727,
+          "sample_sd": null
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": null
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": null
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8559854291614393,
+        "sample_sd": null
+      }
+    },
+    "100_basic_unshaped": {
+      "capacity": 100,
+      "method": "basic_unshaped",
+      "cases": 5,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1735.5692613319109,
+          "sample_sd": 6.446969174764477
+        },
+        "target_fulfillment": {
+          "mean": 0.986547247639787,
+          "sample_sd": 0.005837097917321362
+        },
+        "objective_usd": {
+          "mean": 1899.2268271158996,
+          "sample_sd": 66.83017073561663
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07722313015486762,
+          "sample_sd": 0.0003393717953139343
+        },
+        "unmet_kwh": {
+          "mean": 306.4748422921136,
+          "sample_sd": 132.97826465203408
+        },
+        "completion": {
+          "mean": 0.9441722345953972,
+          "sample_sd": 0.030597838474784363
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.2275240106103293,
+          "sample_sd": 0.09872180003862963
+        },
+        "peak_kw": {
+          "mean": 100.00000000000001,
+          "sample_sd": 0.0
+        },
+        "delivered_kwh": {
+          "mean": 22475.096845485663,
+          "sample_sd": 132.9782646520344
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": 0.0
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": 0.0
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8019181043702591,
+        "sample_sd": 0.07052339293537098
+      }
+    },
+    "100_urgency_shaped": {
+      "capacity": 100,
+      "method": "urgency_shaped",
+      "cases": 5,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1743.328469966007,
+          "sample_sd": 6.479904745995224
+        },
+        "target_fulfillment": {
+          "mean": 0.9916337838566823,
+          "sample_sd": 0.004948334508903174
+        },
+        "objective_usd": {
+          "mean": 1845.1064951742567,
+          "sample_sd": 54.369208461156035
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07716973665763369,
+          "sample_sd": 0.00017205645985684243
+        },
+        "unmet_kwh": {
+          "mean": 190.5955528244373,
+          "sample_sd": 112.73083734968394
+        },
+        "completion": {
+          "mean": 0.9603563474387528,
+          "sample_sd": 0.014081956025264455
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.14149632726387326,
+          "sample_sd": 0.08369030241253447
+        },
+        "peak_kw": {
+          "mean": 100.00000000000001,
+          "sample_sd": 0.0
+        },
+        "delivered_kwh": {
+          "mean": 22590.97613495334,
+          "sample_sd": 112.73083734968279
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": 0.0
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": 0.0
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.7638060626361909,
+        "sample_sd": 0.20326788123304293
+      }
+    },
+    "125_immediate": {
+      "capacity": 125,
+      "method": "immediate",
+      "cases": 1,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1716.1776363974154,
+          "sample_sd": null
+        },
+        "target_fulfillment": {
+          "mean": 0.9969460010172171,
+          "sample_sd": null
+        },
+        "objective_usd": {
+          "mean": 1753.3306312676132,
+          "sample_sd": null
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07556260474095286,
+          "sample_sd": null
+        },
+        "unmet_kwh": {
+          "mean": 69.57489676066983,
+          "sample_sd": null
+        },
+        "completion": {
+          "mean": 0.9866369710467706,
+          "sample_sd": null
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.051651742212820956,
+          "sample_sd": null
+        },
+        "peak_kw": {
+          "mean": 125.00000000000003,
+          "sample_sd": null
+        },
+        "delivered_kwh": {
+          "mean": 22711.996791017107,
+          "sample_sd": null
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": null
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": null
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8559854291614393,
+        "sample_sd": null
+      }
+    },
+    "125_edf": {
+      "capacity": 125,
+      "method": "edf",
+      "cases": 1,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1722.5797835975304,
+          "sample_sd": null
+        },
+        "target_fulfillment": {
+          "mean": 0.9996454488660711,
+          "sample_sd": null
+        },
+        "objective_usd": {
+          "mean": 1726.8930255253588,
+          "sample_sd": null
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07563967782582189,
+          "sample_sd": null
+        },
+        "unmet_kwh": {
+          "mean": 8.077232074585092,
+          "sample_sd": null
+        },
+        "completion": {
+          "mean": 0.9962880475129918,
+          "sample_sd": null
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.005996460337479653,
+          "sample_sd": null
+        },
+        "peak_kw": {
+          "mean": 125.00000000000003,
+          "sample_sd": null
+        },
+        "delivered_kwh": {
+          "mean": 22773.494455703192,
+          "sample_sd": null
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": null
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": null
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8559854291614392,
+        "sample_sd": null
+      }
+    },
+    "125_llf": {
+      "capacity": 125,
+      "method": "llf",
+      "cases": 1,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1715.031677750023,
+          "sample_sd": null
+        },
+        "target_fulfillment": {
+          "mean": 0.9998508640566303,
+          "sample_sd": null
+        },
+        "objective_usd": {
+          "mean": 1716.845970082868,
+          "sample_sd": null
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07529276347900332,
+          "sample_sd": null
+        },
+        "unmet_kwh": {
+          "mean": 3.397551185103219,
+          "sample_sd": null
+        },
+        "completion": {
+          "mean": 0.9977728285077951,
+          "sample_sd": null
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.0025223097142562873,
+          "sample_sd": null
+        },
+        "peak_kw": {
+          "mean": 125.00000000000003,
+          "sample_sd": null
+        },
+        "delivered_kwh": {
+          "mean": 22778.174136592675,
+          "sample_sd": null
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": null
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": null
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8559854291614392,
+        "sample_sd": null
+      }
+    },
+    "125_cost_aware": {
+      "capacity": 125,
+      "method": "cost_aware",
+      "cases": 1,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1708.182518815028,
+          "sample_sd": null
+        },
+        "target_fulfillment": {
+          "mean": 0.999850864056632,
+          "sample_sd": null
+        },
+        "objective_usd": {
+          "mean": 1709.996811147852,
+          "sample_sd": null
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07499207392882577,
+          "sample_sd": null
+        },
+        "unmet_kwh": {
+          "mean": 3.397551185063424,
+          "sample_sd": null
+        },
+        "completion": {
+          "mean": 0.9977728285077951,
+          "sample_sd": null
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.002522309714226744,
+          "sample_sd": null
+        },
+        "peak_kw": {
+          "mean": 125.00000000000003,
+          "sample_sd": null
+        },
+        "delivered_kwh": {
+          "mean": 22778.174136592716,
+          "sample_sd": null
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": null
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": null
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8559854291614392,
+        "sample_sd": null
+      }
+    },
+    "125_basic_unshaped": {
+      "capacity": 125,
+      "method": "basic_unshaped",
+      "cases": 5,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1721.539133146252,
+          "sample_sd": 4.806328270942113
+        },
+        "target_fulfillment": {
+          "mean": 0.9939195408739997,
+          "sample_sd": 0.0035621069342137643
+        },
+        "objective_usd": {
+          "mean": 1795.5101030091428,
+          "sample_sd": 45.825414590137484
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07603055033977736,
+          "sample_sd": 0.00041912711023905995
+        },
+        "unmet_kwh": {
+          "mean": 138.52241547357818,
+          "sample_sd": 81.15039448132141
+        },
+        "completion": {
+          "mean": 0.9703043801039347,
+          "sample_sd": 0.014736030617133779
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.1028377249247054,
+          "sample_sd": 0.060245281723326966
+        },
+        "peak_kw": {
+          "mean": 125.00000000000003,
+          "sample_sd": 0.0
+        },
+        "delivered_kwh": {
+          "mean": 22643.0492723042,
+          "sample_sd": 81.15039448132124
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": 0.0
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": 0.0
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.7928064773767592,
+        "sample_sd": 0.10656866101686305
+      }
+    },
+    "125_urgency_shaped": {
+      "capacity": 125,
+      "method": "urgency_shaped",
+      "cases": 5,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1724.680750940287,
+          "sample_sd": 3.3400596339184423
+        },
+        "target_fulfillment": {
+          "mean": 0.9970393360750663,
+          "sample_sd": 0.0018282597707214496
+        },
+        "objective_usd": {
+          "mean": 1760.6982912982107,
+          "sample_sd": 23.560194771452558
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07593016059213506,
+          "sample_sd": 0.00023356846079353172
+        },
+        "unmet_kwh": {
+          "mean": 67.44857744929554,
+          "sample_sd": 41.65063103057042
+        },
+        "completion": {
+          "mean": 0.9793615441722346,
+          "sample_sd": 0.007300382936266948
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.0500731829616151,
+          "sample_sd": 0.03092103268787708
+        },
+        "peak_kw": {
+          "mean": 125.00000000000003,
+          "sample_sd": 0.0
+        },
+        "delivered_kwh": {
+          "mean": 22714.123110328484,
+          "sample_sd": 41.650631030570935
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": 0.0
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": 0.0
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.7648305577673068,
+        "sample_sd": 0.20382848891753097
+      }
+    },
+    "150_immediate": {
+      "capacity": 150,
+      "method": "immediate",
+      "cases": 1,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1708.2897495674424,
+          "sample_sd": null
+        },
+        "target_fulfillment": {
+          "mean": 0.9992907797602074,
+          "sample_sd": null
+        },
+        "objective_usd": {
+          "mean": 1716.9176685940702,
+          "sample_sd": null
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07503881586969806,
+          "sample_sd": null
+        },
+        "unmet_kwh": {
+          "mean": 16.157151735258143,
+          "sample_sd": null
+        },
+        "completion": {
+          "mean": 0.9948032665181886,
+          "sample_sd": null
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.011994915913331955,
+          "sample_sd": null
+        },
+        "peak_kw": {
+          "mean": 150.00000000000006,
+          "sample_sd": null
+        },
+        "delivered_kwh": {
+          "mean": 22765.41453604252,
+          "sample_sd": null
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": null
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": null
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8559854291614392,
+        "sample_sd": null
+      }
+    },
+    "150_edf": {
+      "capacity": 150,
+      "method": "edf",
+      "cases": 1,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1709.5024465846864,
+          "sample_sd": null
+        },
+        "target_fulfillment": {
+          "mean": 0.9998508640567398,
+          "sample_sd": null
+        },
+        "objective_usd": {
+          "mean": 1711.3167389161988,
+          "sample_sd": null
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07505002096889839,
+          "sample_sd": null
+        },
+        "unmet_kwh": {
+          "mean": 3.397551182607534,
+          "sample_sd": null
+        },
+        "completion": {
+          "mean": 0.9977728285077951,
+          "sample_sd": null
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.0025223097124035146,
+          "sample_sd": null
+        },
+        "peak_kw": {
+          "mean": 150.00000000000006,
+          "sample_sd": null
+        },
+        "delivered_kwh": {
+          "mean": 22778.17413659517,
+          "sample_sd": null
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": null
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": null
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8559854291614392,
+        "sample_sd": null
+      }
+    },
+    "150_llf": {
+      "capacity": 150,
+      "method": "llf",
+      "cases": 1,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1704.640353485048,
+          "sample_sd": null
+        },
+        "target_fulfillment": {
+          "mean": 0.9998508640568149,
+          "sample_sd": null
+        },
+        "objective_usd": {
+          "mean": 1706.454645815648,
+          "sample_sd": null
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07483656693739395,
+          "sample_sd": null
+        },
+        "unmet_kwh": {
+          "mean": 3.3975511808987777,
+          "sample_sd": null
+        },
+        "completion": {
+          "mean": 0.9977728285077951,
+          "sample_sd": null
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.00252230971113495,
+          "sample_sd": null
+        },
+        "peak_kw": {
+          "mean": 150.00000000000006,
+          "sample_sd": null
+        },
+        "delivered_kwh": {
+          "mean": 22778.17413659688,
+          "sample_sd": null
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": null
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": null
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8559854291614392,
+        "sample_sd": null
+      }
+    },
+    "150_cost_aware": {
+      "capacity": 150,
+      "method": "cost_aware",
+      "cases": 1,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1699.151463525258,
+          "sample_sd": null
+        },
+        "target_fulfillment": {
+          "mean": 0.9998508640568147,
+          "sample_sd": null
+        },
+        "objective_usd": {
+          "mean": 1700.9657558558579,
+          "sample_sd": null
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07459559547379577,
+          "sample_sd": null
+        },
+        "unmet_kwh": {
+          "mean": 3.3975511808987657,
+          "sample_sd": null
+        },
+        "completion": {
+          "mean": 0.9977728285077951,
+          "sample_sd": null
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.0025223097111349412,
+          "sample_sd": null
+        },
+        "peak_kw": {
+          "mean": 150.00000000000006,
+          "sample_sd": null
+        },
+        "delivered_kwh": {
+          "mean": 22778.174136596877,
+          "sample_sd": null
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": null
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": null
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8559854291614392,
+        "sample_sd": null
+      }
+    },
+    "150_basic_unshaped": {
+      "capacity": 150,
+      "method": "basic_unshaped",
+      "cases": 5,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1710.5096899401694,
+          "sample_sd": 5.1487112939017425
+        },
+        "target_fulfillment": {
+          "mean": 0.995180782775517,
+          "sample_sd": 0.0027669648058882695
+        },
+        "objective_usd": {
+          "mean": 1769.137198930506,
+          "sample_sd": 34.82968204112484
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07544718176375294,
+          "sample_sd": 0.00033290912340060353
+        },
+        "unmet_kwh": {
+          "mean": 109.78934267853305,
+          "sample_sd": 63.035807082903325
+        },
+        "completion": {
+          "mean": 0.976837416481069,
+          "sample_sd": 0.010020896823398334
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.08150656472051451,
+          "sample_sd": 0.04679718417439
+        },
+        "peak_kw": {
+          "mean": 150.00000000000006,
+          "sample_sd": 0.0
+        },
+        "delivered_kwh": {
+          "mean": 22671.782345099244,
+          "sample_sd": 63.03580708290229
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": 0.0
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": 0.0
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8067944371814854,
+        "sample_sd": 0.10999440194782364
+      }
+    },
+    "150_urgency_shaped": {
+      "capacity": 150,
+      "method": "urgency_shaped",
+      "cases": 5,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1711.642262802204,
+          "sample_sd": 2.726025739285613
+        },
+        "target_fulfillment": {
+          "mean": 0.9980379107654176,
+          "sample_sd": 0.0006457833988702127
+        },
+        "objective_usd": {
+          "mean": 1735.511783282817,
+          "sample_sd": 9.764394536893303
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.0752805259492082,
+          "sample_sd": 0.00015453391512825423
+        },
+        "unmet_kwh": {
+          "mean": 44.69947655545529,
+          "sample_sd": 14.711960796138598
+        },
+        "completion": {
+          "mean": 0.9836674090571641,
+          "sample_sd": 0.004066240219043558
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.033184466633597094,
+          "sample_sd": 0.010922019893198662
+        },
+        "peak_kw": {
+          "mean": 150.00000000000006,
+          "sample_sd": 0.0
+        },
+        "delivered_kwh": {
+          "mean": 22736.872211222322,
+          "sample_sd": 14.711960796138957
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": 0.0
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": 0.0
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.7648305577673068,
+        "sample_sd": 0.20382848891753097
+      }
+    },
+    "125_urgency_unshaped": {
+      "capacity": 125,
+      "method": "urgency_unshaped",
+      "cases": 5,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1719.613883740951,
+          "sample_sd": 3.3777542559333127
+        },
+        "target_fulfillment": {
+          "mean": 0.9974323831227981,
+          "sample_sd": 0.000724654699479283
+        },
+        "objective_usd": {
+          "mean": 1750.8498655487726,
+          "sample_sd": 5.874045092779786
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07567693333583458,
+          "sample_sd": 0.00010062951576427385
+        },
+        "unmet_kwh": {
+          "mean": 58.49434795472221,
+          "sample_sd": 16.50877298507359
+        },
+        "completion": {
+          "mean": 0.9820341499628805,
+          "sample_sd": 0.0019920427416479257
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.043425648073290433,
+          "sample_sd": 0.01225595618787943
+        },
+        "peak_kw": {
+          "mean": 125.00000000000003,
+          "sample_sd": 0.0
+        },
+        "delivered_kwh": {
+          "mean": 22723.077339823056,
+          "sample_sd": 16.508772985072554
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": 0.0
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": 0.0
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.7860456301378081,
+        "sample_sd": 0.12113928538008502
+      }
+    },
+    "125_basic_shaped": {
+      "capacity": 125,
+      "method": "basic_shaped",
+      "cases": 5,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1721.772879427259,
+          "sample_sd": 6.973582764391096
+        },
+        "target_fulfillment": {
+          "mean": 0.9957593684532361,
+          "sample_sd": 0.0016527828403968586
+        },
+        "objective_usd": {
+          "mean": 1773.3616857731447,
+          "sample_sd": 17.303307193978412
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.0758992450665649,
+          "sample_sd": 0.00026094330751616897
+        },
+        "unmet_kwh": {
+          "mean": 96.60825158405557,
+          "sample_sd": 37.65299076282962
+        },
+        "completion": {
+          "mean": 0.9771343726800297,
+          "sample_sd": 0.007449843328464524
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.07172104794658914,
+          "sample_sd": 0.027953222541076177
+        },
+        "peak_kw": {
+          "mean": 125.00000000000003,
+          "sample_sd": 0.0
+        },
+        "delivered_kwh": {
+          "mean": 22684.963436193724,
+          "sample_sd": 37.65299076282929
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": 0.0
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": 0.0
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8518822942853861,
+        "sample_sd": 0.009174888503704867
+      }
+    },
+    "125_v2_optimized": {
+      "capacity": 125,
+      "method": "v2_optimized",
+      "cases": 5,
+      "metrics": {
+        "electricity_cost_usd": {
+          "mean": 1720.8132892090268,
+          "sample_sd": 4.217148990616572
+        },
+        "target_fulfillment": {
+          "mean": 0.9991451670603306,
+          "sample_sd": 0.0007345817001659606
+        },
+        "objective_usd": {
+          "mean": 1731.2126390455721,
+          "sample_sd": 9.932211345036492
+        },
+        "cost_per_delivered_kwh": {
+          "mean": 0.07559997864179069,
+          "sample_sd": 0.00019410504476588542
+        },
+        "unmet_kwh": {
+          "mean": 19.474437896152008,
+          "sample_sd": 16.734925662860324
+        },
+        "completion": {
+          "mean": 0.9925760950259837,
+          "sample_sd": 0.0030156044560638523
+        },
+        "mean_deficit_kwh": {
+          "mean": 0.014457637636341506,
+          "sample_sd": 0.012423849786830234
+        },
+        "peak_kw": {
+          "mean": 125.00000000000003,
+          "sample_sd": 0.0
+        },
+        "delivered_kwh": {
+          "mean": 22762.097249881626,
+          "sample_sd": 16.734925662860764
+        },
+        "target_kwh": {
+          "mean": 22781.571687777778,
+          "sample_sd": 0.0
+        },
+        "hard_violations": {
+          "mean": 0,
+          "sample_sd": 0.0
+        }
+      },
+      "infeasible_count": 3,
+      "infeasible_target_kwh": 23.591717777777777,
+      "infeasible_fulfillment": {
+        "mean": 0.8522242221917239,
+        "sample_sd": 0.008410314461729285
+      }
+    }
+  },
+  "paired_nominal": {
+    "cost_usd": [
+      -0.9426924660930126,
+      6.0508706218423045
+    ],
+    "fulfillment": [
+      0.001627642783065063,
+      0.00420030319391248
+    ],
+    "undefined_fulfillment_resamples": 0,
+    "block_days": 7,
+    "resamples": 2000,
+    "seed": 6885
+  },
+  "ablation": {
+    "feature": {
+      "electricity_cost_usd": {
+        "mean": 0.4913110538633873,
+        "sample_sd": 5.654199296135843,
+        "by_seed": [
+          2.238434634078885,
+          -3.0710112873854314,
+          -5.468521667890059,
+          -0.4374027520001391,
+          9.19505634251368
+        ]
+      },
+      "target_fulfillment": {
+        "mean": 0.0023964049353143667,
+        "sample_sd": 0.0016633319736507155,
+        "by_seed": [
+          0.0028854750673852902,
+          0.0014222315934724894,
+          0.004368622810084155,
+          9.030298501244705e-05,
+          0.0032153922206174523
+        ]
+      },
+      "objective_usd": {
+        "mean": -28.661815967652092,
+        "sample_sd": 20.741993469425392,
+        "by_seed": [
+          -32.86440625781847,
+          -20.372969603154615,
+          -58.6143877169294,
+          -1.5359710088494012,
+          -29.92134525150857
+        ]
+      }
+    },
+    "shaping": {
+      "electricity_cost_usd": {
+        "mean": 2.6503067401715725,
+        "sample_sd": 5.6622307820769935,
+        "by_seed": [
+          -0.19294630142826463,
+          12.306085868061814,
+          0.908799744633825,
+          -2.2341182323687008,
+          2.463712621959189
+        ]
+      },
+      "target_fulfillment": {
+        "mean": 0.0007233902657522107,
+        "sample_sd": 0.0025136764998828264,
+        "by_seed": [
+          -0.00027512036950549934,
+          0.000430985137566231,
+          0.005047691065371951,
+          -0.0014609339405068367,
+          -0.0001256705641647926
+        ]
+      },
+      "objective_usd": {
+        "mean": -6.1499957432798285,
+        "sample_sd": 30.77393858351266,
+        "by_seed": [
+          3.1539918392033996,
+          7.062996824680681,
+          -60.49817560648955,
+          15.538668040103403,
+          3.9925401861029286
+        ]
+      }
+    },
+    "interaction": {
+      "electricity_cost_usd": {
+        "mean": 4.83312091832895,
+        "sample_sd": 7.04558007306482,
+        "by_seed": [
+          -0.8104128029158346,
+          -1.329503408230039,
+          5.5795382888843505,
+          4.574325089532067,
+          16.151657424374207
+        ]
+      },
+      "target_fulfillment": {
+        "mean": -0.0022328746269682175,
+        "sample_sd": 0.005378823906778711,
+        "by_seed": [
+          0.002362005855998106,
+          0.0028460204571554293,
+          -0.010222320258968853,
+          -0.004410921209859753,
+          -0.0017391579791660172
+        ]
+      },
+      "objective_usd": {
+        "mean": 31.996842985436206,
+        "sample_sd": 68.39877339576181,
+        "by_seed": [
+          -29.545062665603382,
+          -35.95236479138157,
+          129.9377369274789,
+          58.23476636886312,
+          37.30913908782395
+        ]
+      }
+    },
+    "DA_minus_standard": {
+      "electricity_cost_usd": {
+        "mean": 3.1416177940348917,
+        "sample_sd": 7.141022254638739,
+        "by_seed": [
+          2.0454883326506206,
+          9.235074580676383,
+          -4.5597219232563475,
+          -2.6715209843689536,
+          11.658768964472756
+        ]
+      },
+      "target_fulfillment": {
+        "mean": 0.0031197952010665773,
+        "sample_sd": 0.003926663009145692,
+        "by_seed": [
+          0.0026103546978797354,
+          0.001853216731038665,
+          0.00941631387545605,
+          -0.0013706309554942786,
+          0.0030897216564527152
+        ]
+      },
+      "objective_usd": {
+        "mean": -34.811811710932034,
+        "sample_sd": 50.14163470871063,
+        "by_seed": [
+          -29.710414418615073,
+          -13.309972778474048,
+          -119.11256332341918,
+          14.002697031254002,
+          -25.928805065405868
+        ]
+      }
+    }
+  },
+  "exploratory_E6_deltas": {
+    "V1_DA": {
+      "electricity_cost_usd": {
+        "mean": -3.867461731259982,
+        "sample_sd": 5.306819590907608
+      },
+      "target_fulfillment": {
+        "mean": 0.002105830985264312,
+        "sample_sd": 0.0014900940570628579
+      },
+      "objective_usd": {
+        "mean": -29.4856522526386,
+        "sample_sd": 23.112070836988234
+      }
+    },
+    "standard_DQN": {
+      "electricity_cost_usd": {
+        "mean": -0.7258439372250904,
+        "sample_sd": 8.104325555429885
+      },
+      "target_fulfillment": {
+        "mean": 0.00522562618633089,
+        "sample_sd": 0.003914317893771688
+      },
+      "objective_usd": {
+        "mean": -64.29746396357064,
+        "sample_sd": 52.308624660656456
+      }
+    },
+    "cost_aware": {
+      "electricity_cost_usd": {
+        "mean": 12.630770393998864,
+        "sample_sd": 4.217148990616572
+      },
+      "target_fulfillment": {
+        "mean": -0.0007056969963014304,
+        "sample_sd": 0.0007345817001659607
+      },
+      "objective_usd": {
+        "mean": 21.215827897720146,
+        "sample_sd": 9.932211345036492
+      }
+    }
+  },
+  "first_active_day": "2019-11-13"
+}

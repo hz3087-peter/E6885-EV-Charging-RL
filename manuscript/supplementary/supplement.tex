@@ -1,0 +1,109 @@
+\documentclass{article}
+\usepackage{graphicx,booktabs,amsmath}
+\usepackage[preprint]{icml2026}
+\urlstyle{same}
+\input{course_notice.tex}
+\icmltitlerunning{Reproducibility Supplement: Workplace EV Charging}
+\input{../figures/numbers.tex}
+\begin{document}
+\onecolumn
+\raggedbottom
+\icmltitle{Reproducibility Supplement\\Cost- and Deadline-Aware RL for Workplace EV Charging}
+\begin{icmlauthorlist}
+\icmlauthor{Haojia Zhu (hz3087)}{}
+\icmlauthor{Hong Chen (hc3605)}{}
+\end{icmlauthorlist}
+\printCourseNotice
+
+\section{Data, Clocks, and Tariff}
+The data and topology bytes are pinned in \texttt{configs/stage1\_jpl\_audit.json}. We use the 38 mapped ports in the JPL Arroyo Garage. A record must have positive delivered energy, valid timestamps and an outlet and session identifier. Train, validation, and test start empty and retain structurally valid overnight or infeasible sessions. A session crossing a partition end would be excluded; no such sessions occurred in the frozen cohort. A departure exactly at a partition end is settled in that partition.
+
+\begin{center}
+\begin{tabular}{llrr}
+\toprule Partition & Local half-open interval (Los Angeles) & Sessions & Quarter-hours \\
+\midrule
+Train & [2019-05-01, 2019-09-25) & 4,403 & 14,112 \\
+Validation & [2019-09-25, 2019-11-13) & 1,503 & 4,708 \\
+Test & [2019-11-13, 2020-01-01) & 1,347 & 4,704 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Dispatch times are measured in UTC elapsed seconds. The time-of-use signal uses local clock and weekday. Summer (June--September) peak/mid/off-peak prices are USD 0.267/0.0925/0.0562 per kWh. In other months they are 0.087/0.075/0.061. Weekday peak is 12:00--18:00; mid is 08:00--12:00 and 18:00--23:00. Remaining hours and weekends are off-peak. Holidays follow ordinary weekday pricing. These rates are adapted from Table I in \emph{Pricing EV Charging Service with Demand Charge}. The replay excludes demand charges, non-EV load, phase constraints and measured site billing.
+
+\section{Observation, Allocation, Reward, and Selection}
+The standard observation uses local clock sine/cosine, weekday indicator, present and next decision rates, station cap, and past-period mean load. Per port it contains an activity flag, remaining energy, remaining connected hours, and port power limit. Continuous scales are 42.2769 kWh (energy), 11.17381 hours (time), USD 0.267/kWh (price) and nominal power limits. Urgency inputs add each port's signed laxity, the minimum active laxity, and the share of active ports at or below 0.25 h. Cost-aware LLF admits a port if laxity is at or below $\theta=0$ or its remaining energy exceeds the energy it could individually obtain at strictly cheaper future prices. Future capacity competition is ignored. EDF and LLF break ties by arrival time, physical port and session. Equal share redistributes unused power. Partial events stop at the next physical event, target completion, tariff change or decision tick.
+
+The deficit coefficient is $\lambda=0.534$ USD/kWh. In the shaped variants, for active port $i$ with remaining target $e_i$ and laxity $\ell_i$, the shaping potential is
+\[
+  \Phi(s)=-\frac{1}{38}\sum_i\min(1,e_i/42.2769)
+  \operatorname{clip}\left(\frac{0.25-\ell_i}{0.50},0,1\right).
+\]
+At empty or terminal state $\Phi=0$. The base reward divides the negative cost-plus-deficit increment by USD $0.267\times42.2769$. Checkpoint selection and replay metrics always use unshaped $J$. The seven V1 actions are idle, then equal-share/EDF/LLF at half power, then the same orders at full power. Time integration uses the original connection windows, so a policy cannot serve a target before arrival or after departure.
+
+V1 uses Adam with learning rate 0.0003, batch size 128, a 100,000-transition FIFO buffer, Huber loss, gradient norm clip 10, and a target-network copy each 1,000 decisions. Learning starts at decision 2,000. Exploration decays linearly from 1.0 to 0.05 through decision 60,000. A whole chronological training partition is one episode. Run 100,000 decisions per V1 seed, with seeds 11, 22, 33, 44 and 55. Select full-validation checkpoint with lowest $J$, breaking ties by higher fulfillment and earlier decision. Validation is evaluated every 5,000 decisions. The cost-aware threshold and common deficit coefficient come from deterministic validation calibration. Model weights and the objective were frozen before holdout access. E6 adds half/full cost-aware actions, future rates at +30, +60, +120 and +240 minutes, and four aggregates of currently connected demand. Its selected Double DQN uses discount 0.995 and a 150,000-decision budget.
+
+\section{Complete Held-out Table}
+Cost and penalized objective $J$ are in USD. Fulfillment and completion are percentages; unmet energy is kWh and peak is kW. Completion is per session with unmet energy no more than the larger of 0.1 kWh and 1\% of its target. Rows for the learned policies show mean $\pm$ sample SD over five seeds. Deterministic rows report one run each. E2 reuses deterministic and learned nominal cases from E1; E3 also reuses both V1 endpoint rows. The V2 row is only the exploratory E6 comparison.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{rlrrrrrr}
+\toprule Cap & Method & Cost & Fulfill. & Unmet & Complete & Peak & $J$ \\
+\midrule
+100 & Immediate & 1,718.32 & 98.493 & 343.31 & 94.43 & 100.00 & 1,901.65 \\
+100 & EDF & 1,740.66 & 99.587 & 94.20 & 98.29 & 100.00 & 1,790.96 \\
+100 & LLF & 1,746.57 & 99.985 & 3.40 & 99.78 & 100.00 & 1,748.38 \\
+100 & Cost-aware & 1,738.30 & 99.985 & 3.40 & 99.78 & 100.00 & 1,740.11 \\
+100 & DQN & 1,735.57 $\pm$ 6.45 & 98.655 $\pm$ 0.584 & 306.47 $\pm$ 132.98 & 94.42 $\pm$ 3.06 & 100.00 $\pm$ 0.00 & 1,899.23 $\pm$ 66.83 \\
+100 & DA-DQN & 1,743.33 $\pm$ 6.48 & 99.163 $\pm$ 0.495 & 190.60 $\pm$ 112.73 & 96.04 $\pm$ 1.41 & 100.00 $\pm$ 0.00 & 1,845.11 $\pm$ 54.37 \\
+125 & Immediate & 1,716.18 & 99.695 & 69.57 & 98.66 & 125.00 & 1,753.33 \\
+125 & EDF & 1,722.58 & 99.965 & 8.08 & 99.63 & 125.00 & 1,726.89 \\
+125 & LLF & 1,715.03 & 99.985 & 3.40 & 99.78 & 125.00 & 1,716.85 \\
+125 & Cost-aware & 1,708.18 & 99.985 & 3.40 & 99.78 & 125.00 & 1,710.00 \\
+125 & DQN & 1,721.54 $\pm$ 4.81 & 99.392 $\pm$ 0.356 & 138.52 $\pm$ 81.15 & 97.03 $\pm$ 1.47 & 125.00 $\pm$ 0.00 & 1,795.51 $\pm$ 45.83 \\
+125 & DA-DQN & 1,724.68 $\pm$ 3.34 & 99.704 $\pm$ 0.183 & 67.45 $\pm$ 41.65 & 97.94 $\pm$ 0.73 & 125.00 $\pm$ 0.00 & 1,760.70 $\pm$ 23.56 \\
+150 & Immediate & 1,708.29 & 99.929 & 16.16 & 99.48 & 150.00 & 1,716.92 \\
+150 & EDF & 1,709.50 & 99.985 & 3.40 & 99.78 & 150.00 & 1,711.32 \\
+150 & LLF & 1,704.64 & 99.985 & 3.40 & 99.78 & 150.00 & 1,706.45 \\
+150 & Cost-aware & 1,699.15 & 99.985 & 3.40 & 99.78 & 150.00 & 1,700.97 \\
+150 & DQN & 1,710.51 $\pm$ 5.15 & 99.518 $\pm$ 0.277 & 109.79 $\pm$ 63.04 & 97.68 $\pm$ 1.00 & 150.00 $\pm$ 0.00 & 1,769.14 $\pm$ 34.83 \\
+150 & DA-DQN & 1,711.64 $\pm$ 2.73 & 99.804 $\pm$ 0.065 & 44.70 $\pm$ 14.71 & 98.37 $\pm$ 0.41 & 150.00 $\pm$ 0.00 & 1,735.51 $\pm$ 9.76 \\
+125 & Laxity only & 1,719.61 $\pm$ 3.38 & 99.743 $\pm$ 0.072 & 58.49 $\pm$ 16.51 & 98.20 $\pm$ 0.20 & 125.00 $\pm$ 0.00 & 1,750.85 $\pm$ 5.87 \\
+125 & Shaping only & 1,721.77 $\pm$ 6.97 & 99.576 $\pm$ 0.165 & 96.61 $\pm$ 37.65 & 97.71 $\pm$ 0.74 & 125.00 $\pm$ 0.00 & 1,773.36 $\pm$ 17.30 \\
+125 & V2 Double DQN & 1,720.81 $\pm$ 4.22 & 99.915 $\pm$ 0.073 & 19.47 $\pm$ 16.73 & 99.26 $\pm$ 0.30 & 125.00 $\pm$ 0.00 & 1,731.21 $\pm$ 9.93 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Uncertainty and constraints.}
+The E1 bootstrap resamples seven-day calendar blocks with replacement from the 43 possible starts, concatenates and truncates to 49 days, and uses the same draws for all matched policies. It recomputes ratios from summed numerators and denominators within each seed and averages paired differences across seeds; 2,000 draws use seed 6885. The interval for DA-DQN minus DQN is \CostInterval{} USD for cost and \FulfillmentInterval{} percentage points for fulfillment. Neither interval represents sampling from a population of sites. All 57 unique runs passed the power, availability, target, and energy checks. Per-case and daily summaries, infeasible-session statistics and the original ledger remain machine-readable. The E3 chart shows all five matched contrasts rather than treating the aggregate difference as independent replicates.
+
+\clearpage
+\section{Additional Diagnostics}
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=.75\linewidth]{../figures_v2/nominal_frontier.pdf}
+  \caption{Nominal cost and service across E1 policies with the exploratory E6 policy shown separately as an open star. Lower expense and lower unmet fraction are preferred. Learned error bars show one sample standard deviation across five seeds.}
+\end{figure}
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=.97\linewidth]{../figures_v2/matched_ablation.pdf}
+  \caption{Confirmatory E3. Each dot is a matched-seed factorial contrast. Diamonds and bars show mean and sample SD. The main effects average over the presence and absence of the other intervention.}
+\end{figure}
+
+\clearpage
+\section{Trace and Reproduction Checks}
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=.58\linewidth]{../figures/train_flexibility.pdf}
+  \caption{Training-only charging slack. At the nominal 6.6~kW port limit, 4,237 of 4,403 train sessions had at least 15 minutes of potential slack. Immediate demand without a pool limit exceeded 125~kW on 91 of 147 training days under this modeled rule.}
+\end{figure}
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=.75\linewidth]{../figures/first_active_day.pdf}
+  \caption{Aggregate replay trace on the first active local test day, \FirstActiveDay{}. The plotted slice is taken from the full chronological replay with carry-in preserved. Learned curves average across seeds. The day is fixed by the original protocol.}
+\end{figure}
+The portable reproduction candidate includes the selected 25 model files, checkpoint hashes, exact acquisition URLs, validation cache rebuild and the original 57-run aggregate ledger. The source identity for the held-out evaluator is \texttt{\SourceCommit}. The release checks compare complete ledgers and bootstrap bounds with absolute tolerance $10^{-8}$ and relative tolerance $10^{-11}$ for floating-point fields. Case and checkpoint identities and input hashes must match exactly. Both a fresh local Git clone and a standalone extraction reproduced the original ledger byte for byte on the tested Apple Silicon runtime. See \texttt{REPRODUCE.md} for the independent workflow. Row-level data are obtained separately.
+\end{document}

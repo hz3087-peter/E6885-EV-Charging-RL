@@ -1,0 +1,25 @@
+{
+  "stage": "PASS",
+  "cases": 57,
+  "heldout_sessions": 1347,
+  "heldout_calendar_days": 49,
+  "heldout_active_arrival_dates": 38,
+  "wall_seconds": 11.501928,
+  "bootstrap_e1": {
+    "cost_usd": [
+      -0.9426924660930126,
+      6.0508706218423045
+    ],
+    "fulfillment": [
+      0.001627642783065063,
+      0.00420030319391248
+    ],
+    "undefined_fulfillment_resamples": 0,
+    "block_days": 7,
+    "resamples": 2000,
+    "seed": 6885
+  },
+  "source_commit": "eb22a9a033702ab4832bef9b93b175f76703491e",
+  "freeze_sha256": "479fa38ae097bd1fb35f6a6e02878cba5be6ebf60a254b7a9c6bc33ade6f266c",
+  "raw_run_log_sha256": "c4deba5749b55220352f150fec52e7ff12ac4fe240fe05139b8106358c9030ed"
+}
